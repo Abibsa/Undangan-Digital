@@ -1,0 +1,44 @@
+# /etc/systemd/system/pocketbase.service
+# Systemd service untuk PocketBase
+#
+# Cara install:
+#   sudo cp pocketbase.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable pocketbase
+#   sudo systemctl start pocketbase
+
+[Unit]
+Description=PocketBase — Backend Undangan Digital
+After=network.target
+Documentation=https://pocketbase.io/docs/
+
+[Service]
+# Jalankan sebagai user non-root (lebih aman)
+User=undangan
+Group=undangan
+
+# Direktori kerja dan binary PocketBase
+WorkingDirectory=/home/undangan/pocketbase
+ExecStart=/home/undangan/pocketbase/pocketbase serve \
+    --http=127.0.0.1:8090 \
+    --dir=/home/undangan/pocketbase/pb_data \
+    --migrationsDir=/home/undangan/pocketbase/pb_migrations \
+    --hooksDir=/home/undangan/pocketbase/pb_hooks \
+    --publicDir=/home/undangan/pocketbase/pb_public
+
+# Restart otomatis jika crash
+Restart=on-failure
+RestartSec=5s
+
+# Batasi resource (sesuaikan untuk VPS 1 GB RAM)
+MemoryMax=256M
+CPUQuota=50%
+
+# Log ke journal
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pocketbase
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,46 @@
+# ═══════════════════════════════════════════════════════
+# Caddyfile — Undangan Digital
+# Ganti [DOMAIN] dengan domain aslimu, misalnya: domainku.my.id
+# ═══════════════════════════════════════════════════════
+
+# Snippet yang dipakai ulang: serve Vue + proxy /api ke PocketBase
+(aplikasi) {
+    encode gzip
+
+    # Teruskan semua /api/* ke PocketBase yang berjalan di localhost
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8090
+    }
+
+    # Serve file Vue (SPA) — semua path dikembalikan ke index.html
+    handle {
+        root * /var/www/undangan
+        try_files {path} /index.html
+        file_server
+    }
+}
+
+# ─── Domain utama: Landing page jasa ───
+domainku.my.id {
+    import aplikasi
+}
+
+# ─── Subdomain klien ───
+# Tambahkan baris baru di sini setiap ada klien baru
+andi-sari.domainku.my.id {
+    import aplikasi
+}
+
+rina-budi.domainku.my.id {
+    import aplikasi
+}
+
+aqiqah-zahra.domainku.my.id {
+    import aplikasi
+}
+
+# ─── Admin PocketBase ───
+admin.domainku.my.id {
+    reverse_proxy 127.0.0.1:8090
+}
+
