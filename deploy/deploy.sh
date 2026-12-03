@@ -11,7 +11,7 @@ VPS_USER="root"                    # atau nama user kamu di VPS
 VPS_IP="YOUR_VPS_IP"               # ganti dengan IP VPS kamu
 WEB_DIR="/var/www/undangan"        # harus sama dengan Caddyfile
 SSH_KEY=""                         # opsional: path ke SSH key, misal ~/.ssh/id_rsa
-DOMAIN="domainku.my.id"           # domain utama kamu
+DOMAIN="undangandigital-cloudcomputing.my.id" # domain utama kamu
 
 # ── Warna ──
 GREEN='\033[0;32m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'

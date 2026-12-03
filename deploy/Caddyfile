@@ -21,26 +21,26 @@
 }
 
 # ─── Domain utama: Landing page jasa ───
-domainku.my.id {
+undangandigital-cloudcomputing.my.id {
     import aplikasi
 }
 
 # ─── Subdomain klien ───
 # Tambahkan baris baru di sini setiap ada klien baru
-andi-sari.domainku.my.id {
+andi-sari.undangandigital-cloudcomputing.my.id {
     import aplikasi
 }
 
-rina-budi.domainku.my.id {
+rina-budi.undangandigital-cloudcomputing.my.id {
     import aplikasi
 }
 
-aqiqah-zahra.domainku.my.id {
+aqiqah-zahra.undangandigital-cloudcomputing.my.id {
     import aplikasi
 }
 
 # ─── Admin PocketBase ───
-admin.domainku.my.id {
+admin.undangandigital-cloudcomputing.my.id {
     reverse_proxy 127.0.0.1:8090
 }
 
