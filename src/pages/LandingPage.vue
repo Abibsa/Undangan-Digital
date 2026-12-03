@@ -381,6 +381,14 @@ const examples = [
     tanggal: '20 April 2027',
     lokasi: 'Tangerang Selatan',
     image: '/images/aqiqah-zahra.jpg'
+  },
+  {
+    slug: 'ultah-ayla',
+    type: '🎂 Ulang Tahun',
+    title: 'Ultah Ayla ke-7',
+    tanggal: '10 Mei 2027',
+    lokasi: 'Jakarta Selatan',
+    image: '/images/ultah-ayla.jpg'
   }
 ]
 </script>
@@ -770,7 +778,7 @@ const examples = [
 .contoh { background: var(--color-white); }
 .contoh__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-lg);
 }
 .contoh__card {
@@ -899,7 +907,6 @@ const examples = [
   .paket__grid { grid-template-columns: repeat(2, 1fr); }
   .paket__grid .paket__card:last-child { grid-column: 1 / -1; max-width: 420px; width: 100%; justify-self: center; }
   .contoh__grid { grid-template-columns: repeat(2, 1fr); }
-  .contoh__grid .contoh__card:last-child { grid-column: 1 / -1; max-width: 420px; width: 100%; justify-self: center; }
 }
 
 /* ── Mobile / HP (max 767px) ── */
@@ -916,8 +923,7 @@ const examples = [
   .paket__grid,
   .cara-pesan__steps,
   .contoh__grid { grid-template-columns: 1fr; }
-  .paket__grid .paket__card:last-child,
-  .contoh__grid .contoh__card:last-child { max-width: none; }
+  .paket__grid .paket__card:last-child { max-width: none; }
   .footer__inner { grid-template-columns: 1fr; gap: var(--space-xl); padding-block: var(--space-2xl); }
 }
 </style>

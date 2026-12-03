@@ -62,11 +62,11 @@
 
         <!-- Musik toggle di cover -->
         <button
-          v-if="invitation.musik"
+          v-if="musikUrl"
           type="button"
           class="music-btn"
           @click.stop="toggleMusic"
-          :title="musicPlaying ? 'Pause Musik' : 'Play Musik'"
+          :title="musicPlaying ? 'Pause Musik' : 'Putar Musik'"
         >
           <span>{{ musicPlaying ? '🔊' : '🔇' }}</span>
         </button>
@@ -78,11 +78,11 @@
 
       <!-- Musik float button -->
       <button
-        v-if="invitation.musik"
+        v-if="musikUrl"
         type="button"
         class="music-btn music-btn--float"
         @click="toggleMusic"
-        :title="musicPlaying ? 'Pause Musik' : 'Play Musik'"
+        :title="musicPlaying ? 'Pause Musik' : 'Putar Musik'"
       >
         <span>{{ musicPlaying ? '🎵' : '🔇' }}</span>
       </button>
@@ -410,11 +410,12 @@ const themeVars = computed(() => {
   return vars
 })
 
-// Foto bawaan untuk 3 contoh undangan bila field cover di PocketBase belum diisi
+// Foto bawaan untuk contoh undangan bila field cover di PocketBase belum diisi
 const BUILTIN_PHOTOS = {
   'andi-sari':    '/images/andi-sari.jpg',
   'rina-budi':    '/images/rina-budi.jpg',
-  'aqiqah-zahra': '/images/aqiqah-zahra.jpg'
+  'aqiqah-zahra': '/images/aqiqah-zahra.jpg',
+  'ultah-ayla':   '/images/ultah-ayla.jpg'
 }
 
 const photoUrl = computed(() => {
@@ -441,8 +442,10 @@ const coverBgStyle = computed(() => {
 })
 
 const musikUrl = computed(() => {
-  if (!invitation.value?.musik) return null
-  return fileUrl('invitations', invitation.value.id, invitation.value.musik)
+  if (invitation.value?.musik) {
+    return fileUrl('invitations', invitation.value.id, invitation.value.musik)
+  }
+  return '/audio/bgm.wav'
 })
 
 const waHadir = computed(() => {
@@ -490,9 +493,6 @@ onMounted(async () => {
 // ─── Methods ───
 function openInvitation() {
   opened.value = true
-  if (invitation.value?.musik && audioEl.value) {
-    audioEl.value.play().then(() => { musicPlaying.value = true }).catch(() => {})
-  }
 }
 
 function toggleMusic() {

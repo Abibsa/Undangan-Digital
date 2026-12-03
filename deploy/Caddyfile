@@ -39,6 +39,10 @@ aqiqah-zahra.undangandigital-cloudcomputing.my.id {
     import aplikasi
 }
 
+ultah-ayla.undangandigital-cloudcomputing.my.id {
+    import aplikasi
+}
+
 # ─── Admin PocketBase ───
 admin.undangandigital-cloudcomputing.my.id {
     reverse_proxy 127.0.0.1:8090
