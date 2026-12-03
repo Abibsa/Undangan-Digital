@@ -117,3 +117,4 @@ migrate((app) => {
     records.forEach(r => app.delete(r));
   } catch (_) {}
 });
+
