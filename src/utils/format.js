@@ -3,10 +3,17 @@
  * Helper format tanggal, waktu, dan teks Indonesia
  */
 
+/** Parse tanggal aman untuk Chrome, Firefox, dan iOS Safari */
+function parseDate(dateStr) {
+  if (!dateStr) return null
+  const d = new Date(String(dateStr).trim().replace(' ', 'T'))
+  return Number.isNaN(d.getTime()) ? null : d
+}
+
 /** Format: Sabtu, 12 April 2025 */
 export function formatDate(dateStr) {
-  if (!dateStr) return '-'
-  const d = new Date(dateStr)
+  const d = parseDate(dateStr)
+  if (!d) return '-'
   return d.toLocaleDateString('id-ID', {
     weekday: 'long',
     day: 'numeric',
@@ -17,8 +24,8 @@ export function formatDate(dateStr) {
 
 /** Format: 09.00 WIB */
 export function formatTime(dateStr) {
-  if (!dateStr) return '-'
-  const d = new Date(dateStr)
+  const d = parseDate(dateStr)
+  if (!d) return '-'
   return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
 }
 
@@ -30,8 +37,9 @@ export function waLink(number, message) {
 
 /** Buat link Google Calendar */
 export function calendarLink(title, startDateStr, location) {
-  const start = new Date(startDateStr)
-  const end   = new Date(start.getTime() + 3 * 3600 * 1000) // +3 jam
+  const start = parseDate(startDateStr)
+  if (!start) return '#'
+  const end = new Date(start.getTime() + 3 * 3600 * 1000) // +3 jam
   const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
   const params = new URLSearchParams({
     action: 'TEMPLATE',
@@ -48,4 +56,3 @@ export function calendarLink(title, startDateStr, location) {
 export function pad(n) {
   return String(n).padStart(2, '0')
 }
-

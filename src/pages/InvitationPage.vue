@@ -783,7 +783,7 @@ async function submitRsvp() {
 /* ── Header undangan ── */
 .inv-header {
   position: relative;
-  min-height: clamp(380px, 62vh, 560px);
+  min-height: clamp(460px, 72vh, 620px);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -792,12 +792,12 @@ async function submitRsvp() {
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center 22%;
+  background-position: center 20%;
 }
 .inv-header__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(16,20,17,0.85) 0%, rgba(16,20,17,0.36) 55%, rgba(16,20,17,0.2) 100%);
+  background: linear-gradient(to top, rgba(16,20,17,0.88) 0%, rgba(16,20,17,0.48) 40%, rgba(16,20,17,0.12) 78%, transparent 100%);
 }
 .inv-header__content {
   position: relative;

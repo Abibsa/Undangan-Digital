@@ -690,6 +690,7 @@ const examples = [
   gap: var(--space-md);
   position: relative;
   border: 1px solid var(--color-cream-dk);
+  overflow: visible;
   transition: transform var(--transition), box-shadow var(--transition);
 }
 .paket__card:hover {
@@ -823,6 +824,7 @@ const examples = [
   font-size: 0.8rem;
   color: var(--color-text-muted);
   font-family: monospace;
+  overflow-wrap: anywhere;
 }
 .contoh__cta {
   margin-top: auto;
