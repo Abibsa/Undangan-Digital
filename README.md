@@ -136,7 +136,8 @@ Ini sering jadi penyebab masalah! Ikuti dengan teliti:
 Dari **terminal lokal** di folder proyek, upload folder `deploy/` dan `pb_migrations/` ke VPS (karena `setup-vps.sh` membutuhkan `Caddyfile`, `pocketbase.service`, dan file migrasi):
 
 ```bash
-# 1. Upload folder deploy dan pb_migrations dari laptop ke VPS
+# 1. Buat folder tujuan di VPS lalu upload deploy dan pb_migrations
+ssh root@103.x.x.x "mkdir -p ~/undangan-setup"
 scp -r deploy pb_migrations root@103.x.x.x:~/undangan-setup/
 
 # 2. Login ke VPS via SSH
