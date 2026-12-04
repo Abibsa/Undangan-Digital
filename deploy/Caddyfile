@@ -45,6 +45,7 @@ ultah-ayla.undangandigital-cloudcomputing.my.id {
 
 # ─── Admin PocketBase ───
 admin.undangandigital-cloudcomputing.my.id {
+    redir / /_/
     reverse_proxy 127.0.0.1:8090
 }
 
