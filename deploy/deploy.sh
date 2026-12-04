@@ -7,10 +7,11 @@
 set -euo pipefail
 
 # ── KONFIGURASI — SESUAIKAN ──
-VPS_USER="root"                    # atau nama user kamu di VPS
-VPS_IP="YOUR_VPS_IP"               # ganti dengan IP VPS kamu
+VPS_ALIAS="vps-undangan"           # rekomendasi: pakai alias dari ~/.ssh/config (kosongkan jika pakai VPS_USER & VPS_IP)
+VPS_USER="root"                    # dipakai jika VPS_ALIAS dikosongkan
+VPS_IP="YOUR_VPS_IP"               # ganti dengan IP VPS jika tidak memakai VPS_ALIAS
 WEB_DIR="/var/www/undangan"        # harus sama dengan Caddyfile
-SSH_KEY=""                         # opsional: path ke SSH key, misal ~/.ssh/id_rsa
+SSH_KEY=""                         # opsional: path ke SSH key, misal ~/.ssh/id_ed25519_vps
 DOMAIN="undangandigital-cloudcomputing.my.id" # domain utama kamu
 
 # ── Warna ──
@@ -19,10 +20,16 @@ info()  { echo -e "${GREEN}[INFO]${NC} $*"; }
 warn()  { echo -e "${YELLOW}[WARN]${NC} $*"; }
 error() { echo -e "${RED}[ERROR]${NC} $*"; exit 1; }
 
-# ── Cek dependency ──
+# ── Cek dependency & target SSH ──
 command -v npm    &>/dev/null || error "npm tidak ditemukan. Install Node.js dulu."
 command -v rsync  &>/dev/null || error "rsync tidak ditemukan."
-[[ "$VPS_IP" == "YOUR_VPS_IP" ]] && error "Set variabel VPS_IP di deploy.sh terlebih dahulu!"
+
+if [[ -n "$VPS_ALIAS" ]]; then
+    SSH_TARGET="$VPS_ALIAS"
+else
+    [[ "$VPS_IP" == "YOUR_VPS_IP" ]] && error "Set VPS_ALIAS atau VPS_IP di deploy.sh terlebih dahulu!"
+    SSH_TARGET="${VPS_USER}@${VPS_IP}"
+fi
 
 # ── SSH command builder ──
 SSH_CMD="ssh"
@@ -36,7 +43,7 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-info "=== DEPLOY UNDANGAN DIGITAL ke ${VPS_USER}@${VPS_IP} ==="
+info "=== DEPLOY UNDANGAN DIGITAL ke ${SSH_TARGET} ==="
 echo ""
 
 # ── 1. Build Vue ──
@@ -64,24 +71,24 @@ rsync -avz \
     --progress \
     -e "$RSYNC_RSH" \
     "${PROJECT_DIR}/dist/" \
-    "${VPS_USER}@${VPS_IP}:${WEB_DIR}/"
+    "${SSH_TARGET}:${WEB_DIR}/"
 
 info "Upload selesai ✓"
 
 # ── 3. Validasi Caddyfile di VPS ──
 info "3. Validasi Caddyfile di VPS..."
-$SSH_CMD "${VPS_USER}@${VPS_IP}" "caddy validate --config /etc/caddy/Caddyfile" \
+$SSH_CMD "${SSH_TARGET}" "caddy validate --config /etc/caddy/Caddyfile" \
     && info "Caddyfile valid ✓" \
     || error "Caddyfile tidak valid! Cek konfigurasi."
 
 # ── 4. Reload Caddy ──
 info "4. Reload Caddy..."
-$SSH_CMD "${VPS_USER}@${VPS_IP}" "systemctl reload caddy"
+$SSH_CMD "${SSH_TARGET}" "systemctl reload caddy"
 info "Caddy direload ✓"
 
 # ── 5. Cek status service ──
 info "5. Cek status service..."
-$SSH_CMD "${VPS_USER}@${VPS_IP}" "systemctl is-active caddy && systemctl is-active pocketbase" \
+$SSH_CMD "${SSH_TARGET}" "systemctl is-active caddy && systemctl is-active pocketbase" \
     && info "Semua service berjalan ✓" \
     || warn "Ada service yang bermasalah. Cek dengan: journalctl -u caddy -n 30"
 

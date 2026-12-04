@@ -131,17 +131,38 @@ Ini sering jadi penyebab masalah! Ikuti dengan teliti:
 
 ---
 
-### LANGKAH 5 — Login SSH & Jalankan setup-vps.sh
+### LANGKAH 5 — Atur Alias SSH + Login & Jalankan setup-vps.sh
 
-Dari **terminal lokal** di folder proyek, upload folder `deploy/` dan `pb_migrations/` ke VPS (karena `setup-vps.sh` membutuhkan `Caddyfile`, `pocketbase.service`, dan file migrasi):
+Supaya tidak perlu mengetik `root@IP_VPS` dan password berulang kali (sesuai praktik terbaik), buat **SSH Key** dan **SSH Alias** di `~/.ssh/config` laptopmu:
+
+```bash
+# 1. Buat SSH key (tekan Enter jika diminta passphrase)
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_vps
+
+# 2. Daftarkan public key ke VPS (ganti 103.x.x.x dengan IP VPS-mu)
+type ~/.ssh/id_ed25519_vps.pub | ssh root@103.x.x.x "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+```
+
+Lalu tambahkan isi berikut ke file `~/.ssh/config`:
+
+```sshconfig
+Host vps-undangan
+    HostName 103.x.x.x
+    User root
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519_vps
+    IdentitiesOnly yes
+```
+
+Setelah itu, dari **terminal lokal** di folder proyek, cukup pakai alias `vps-undangan`:
 
 ```bash
 # 1. Buat folder tujuan di VPS lalu upload deploy dan pb_migrations
-ssh root@103.x.x.x "mkdir -p ~/undangan-setup"
-scp -r deploy pb_migrations root@103.x.x.x:~/undangan-setup/
+ssh vps-undangan "mkdir -p ~/undangan-setup"
+scp -r deploy pb_migrations vps-undangan:~/undangan-setup/
 
-# 2. Login ke VPS via SSH
-ssh root@103.x.x.x
+# 2. Login ke VPS via SSH (langsung masuk tanpa ketik IP & password)
+ssh vps-undangan
 ```
 
 **Sebelum menjalankan setup-vps.sh**, pastikan:
